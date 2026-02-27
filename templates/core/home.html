@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}JobBoard — Find Your Next Opportunity{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h1>Find Your Next <span class="highlight">Opportunity</span></h1>
+        <p>Browse hundreds of jobs and internships from top companies.</p>
+        <a href="{% url 'jobs:job_list' %}" class="btn btn-primary">Browse All Jobs</a>
+    </div>
+</section>
+{% endblock %}

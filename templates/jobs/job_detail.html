@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ job.title }} — {{ job.company }}{% endblock %}
+
+{% block content %}
+<section class="detail-section">
+
+    <a href="{% url 'jobs:job_list' %}" class="back-link">← All listings</a>
+
+    <div class="detail-top">
+        <div class="detail-top-left">
+            <span class="badge badge-{{ job.job_type }}">{{ job.get_job_type_display }}</span>
+            <h1 class="detail-title">{{ job.title }}</h1>
+            <p class="detail-company">{{ job.company }}</p>
+        </div>
+        <a href="{{ job.apply_link }}" target="_blank" rel="noopener noreferrer" class="btn-apply">
+            Apply Now <span class="apply-arrow">↗</span>
+        </a>
+    </div>
+
+    <div class="detail-meta">
+        <div class="meta-pair">
+            <span class="meta-key">Location</span>
+            <span class="meta-val">{{ job.location }}</span>
+        </div>
+        <div class="meta-divider"></div>
+        <div class="meta-pair">
+            <span class="meta-key">Type</span>
+            <span class="meta-val">{{ job.get_job_type_display }}</span>
+        </div>
+        <div class="meta-divider"></div>
+        <div class="meta-pair">
+            <span class="meta-key">Posted</span>
+            <span class="meta-val">{{ job.date_posted|date:"F d, Y" }}</span>
+        </div>
+    </div>
+
+    <div class="detail-rule"></div>
+
+    <div class="detail-body">
+        <h2>About the Role</h2>
+        {{ job.description|linebreaks }}
+    </div>
+
+    <div class="detail-footer">
+        <a href="{% url 'jobs:job_list' %}" class="btn-ghost">← Back</a>
+        <a href="{{ job.apply_link }}" target="_blank" rel="noopener noreferrer" class="btn-apply">
+            Apply Now ↗
+        </a>
+    </div>
+
+</section>
+{% endblock %}

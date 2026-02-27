@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Browse Jobs — JobBoard{% endblock %}
+
+{% block content %}
+<section class="jobs-section">
+
+    <div class="jobs-header">
+        <div>
+            <h1>Open Positions</h1>
+            <p class="jobs-count">{{ jobs.count }} listing{{ jobs.count|pluralize }} available</p>
+        </div>
+    </div>
+
+    <div class="jobs-table">
+
+        <div class="jobs-table-head">
+            <span>Role</span>
+            <span>Company</span>
+            <span>Location</span>
+            <span>Type</span>
+            <span>Posted</span>
+            <span></span>
+        </div>
+
+        {% for job in jobs %}
+        <a href="{% url 'jobs:job_detail' job.pk %}" class="jobs-row">
+            <span class="row-title">{{ job.title }}</span>
+            <span class="row-company">{{ job.company }}</span>
+            <span class="row-location">{{ job.location }}</span>
+            <span class="row-type">
+                <span class="badge badge-{{ job.job_type }}">{{ job.get_job_type_display }}</span>
+            </span>
+            <span class="row-date">{{ job.date_posted|date:"M d, Y" }}</span>
+            <span class="row-arrow">→</span>
+        </a>
+        {% empty %}
+        <div class="empty-state">
+            No listings available right now. Check back soon.
+        </div>
+        {% endfor %}
+
+    </div>
+
+</section>
+{% endblock %}
